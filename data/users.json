@@ -1,0 +1,7 @@
+   [
+     {"email": "test1@example.com", "password": "pass1", "is_admin": false},
+     {"email": "test2@example.com", "password": "pass2", "is_admin": false},
+     {"email": "test3@example.com", "password": "pass3", "is_admin": false},
+     {"email": "admin@example.com", "password": "adminpass", "is_admin": true}
+   ]
+   

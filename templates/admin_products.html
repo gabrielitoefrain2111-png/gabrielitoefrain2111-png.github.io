@@ -1,0 +1,40 @@
+// {% extends "base.html" %}
+{% block content %}
+<h1>Gestión de Productos</h1>
+
+<!-- Lista de productos existentes -->
+<h2>Productos Actuales</h2>
+{% for product in products %}
+    <div class="product">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <p>Precio: ${{ product.price }}</p>
+        <p>Stock: {{ product.stock }}</p>
+        {% if product.stock == 0 %}
+            <p style="color: red;">Agotado</p>
+        {% endif %}
+    </div>
+{% endfor %}
+
+<!-- Formulario para agregar un nuevo producto -->
+<h2>Agregar Nuevo Producto</h2>
+<form action="{{ url_for('add_product') }}" method="post">
+    <label>Nombre:</label>
+    <input type="text" name="name" required>
+    
+    <label>Descripción:</label>
+    <textarea name="description" required></textarea>
+    
+    <label>Precio:</label>
+    <input type="number" step="0.01" name="price" required>
+    
+    <label>Stock:</label>
+    <input type="number" name="stock" required>
+    
+    <label>Imagen (nombre del archivo, ej. product4.jpg):</label>
+    <input type="text" name="image" required>
+    
+    <button type="submit">Agregar Producto</button>
+</form>
+{% endblock %}

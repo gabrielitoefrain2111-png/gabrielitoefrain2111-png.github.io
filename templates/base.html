@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Emprendimiento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <header class="header fade-in">
+        <nav class="navbar">
+            <div class="nav-container">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="/" class="nav-link">Inicio</a></li>
+                    <li><a href="/gallery" class="nav-link">Galería</a></li>
+                    <li><a href="/catalog" class="nav-link">Catálogo</a></li>
+                    <li><a href="/cart" class="nav-link">Carrito</a></li>
+                    <li><a href="/about" class="nav-link">Nosotros</a></li>
+                    <li><a href="/contact" class="nav-link">Contacto</a></li>
+                    {% if session.user %}
+                        <li><a href="/logout" class="nav-link">Logout</a></li>
+                        {% if session.is_admin %}<li><a href="/admin" class="nav-link">Admin</a></li>{% endif %}
+                    {% else %}
+                        <li><a href="/login" class="nav-link">Login</a></li>
+                    {% endif %}
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content fade-in">
+        <div class="container">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert alert-info">
+                        <ul>
+                            {% for message in messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer fade-in">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3 class="footer-logo">G-SHIRT</h3>
+                <p>Diseño y Control, tú pones la idea. Nosotros la tela.</p>
+                <div class="contact-details">
+                    <p><i class="fas fa-map-marker-alt"></i> Guayaquil, Ecuador</p>
+                    <p><i class="fas fa-envelope"></i> g-shirt@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="{{ url_for('about') }}">Sobre Nosotros</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contacto</a></li>
+                    <li><a href="{{ url_for('gallery') }}">Galería</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Información</h3>
+                <ul>
+                    <li><a href="#">Términos de uso</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Política de cookies</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Suscríbete</h3>
+                <p>Recibe ofertas y novedades:</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="¿Cuál es tu email?">
+                    <button type="submit">QUIERO SUSCRIBIRME</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="bottom-content">
+                <p>&copy; 2025 G-SHIRT. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <span>¡Síguenos!</span>
+                    <a href="https://www.instagram.com/gshir_tecu/"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

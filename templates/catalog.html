@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="catalog-header">
+    <h1>PRODUCTOS</h1>
+    
+    <div class="filter-menu">
+        <button class="filter-btn active" onclick="filterSelection('all')">TODOS</button>
+        <button class="filter-btn" onclick="filterSelection('camisetas')">CAMISETAS</button>
+        <button class="filter-btn" onclick="filterSelection('polos')">POLOS</button> <button class="filter-btn" onclick="filterSelection('ofertas')">OFERTAS</button>
+    </div>
+</div>
+
+<div class="product-grid">
+    <div class="product-card filter-item camisetas">
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='images/artesania1.png') }}" alt="Camiseta Negra">
+            <div class="overlay">
+                <form action="{{ url_for('add_to_cart', product_id=1) }}" method="post">
+                    <button type="submit" class="btn-quick-add">AÑADIR AL CARRITO</button>
+                </form>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>CAMISETA NEGRA</h3>
+            <p class="price">$10.00</p>
+        </div>
+    </div>
+
+    <div class="product-card filter-item ofertas sold-out">
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='images/artesania2.png') }}" alt="Camiseta Roja">
+            <div class="status-tag">AGOTADO</div>
+        </div>
+        <div class="product-info">
+            <h3>CAMISETA ROJA</h3>
+            <p class="price">$15.00</p>
+        </div>
+    </div>
+
+    <div class="product-card filter-item polos"> <div class="product-image">
+            <img src="{{ url_for('static', filename='images/artesania3.png') }}" alt="Polo Spot">
+            <div class="overlay">
+                <form action="{{ url_for('add_to_cart', product_id=3) }}" method="post">
+                    <button type="submit" class="btn-quick-add">AÑADIR AL CARRITO</button>
+                </form>
+            </div>
+        </div>
+        <div class="product-info">
+            <h3>POLO SPOT</h3> <p class="price">$20.00</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filter-item");
+  if (c == "all") c = "";
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";
+    if (x[i].className.indexOf(c) > -1) {
+        x[i].style.display = "block";
+    }
+  }
+  
+  var btns = document.getElementsByClassName("filter-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.remove("active");
+  }
+  event.currentTarget.classList.add("active");
+}
+</script>
+{% endblock %}

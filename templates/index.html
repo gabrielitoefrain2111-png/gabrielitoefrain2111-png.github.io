@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    body { font-family: 'Roboto', sans-serif; }
+    h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-outline {
+        border: 2px solid black;
+        padding: 10px 30px;
+        transition: all 0.3s;
+        display: inline-block;
+        font-weight: bold;
+    }
+    .btn-outline:hover {
+        background: black;
+        color: white;
+    }
+</style>
+
+<div class="max-w-7xl mx-auto bg-white">
+    <div class="flex flex-col md:flex-row border-b border-gray-100">
+        <div class="w-full md:w-1/2 p-10 md:p-20 flex flex-col justify-center items-center text-center">
+            <h2 class="text-3xl mb-6">NUESTRA HISTORIA</h2>
+            <p class="text-gray-700 leading-relaxed mb-8">
+                {{ "Somos un equipo joven y creativo enfocado en redefinir la moda a través de la personalización y el arte textil. Cada camiseta es diseñada con pasión y dedicación, garantizando calidad excepcional." }}
+            </p>
+            <a href="#" class="btn-outline text-sm">DESCUBRE MÁS</a>
+        </div>
+        <div class="w-full md:w-1/2 bg-yellow-400 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/index.png') }}" alt="G-SHIRT Brand" class="w-full h-full object-cover min-h-[400px]">
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row-reverse">
+        <div class="w-full md:w-1/2 p-10 md:p-20 flex flex-col justify-center items-center text-center">
+            <h2 class="text-3xl mb-6">DISEÑO EXCLUSIVO</h2>
+            <p class="text-gray-700 leading-relaxed mb-8">
+                "Precio Accesible". Nuestra meta es ofrecer una experiencia única donde tu estilo y creatividad cobren vida. La producción se realiza localmente, garantizando un proceso amigable y transparente.
+            </p>
+            <p class="font-bold italic text-gray-500 italic mb-4">Únete a nosotros para transformar tus ideas en moda auténtica.</p>
+        </div>
+        <div class="w-full md:w-1/2 bg-blue-50 flex items-center justify-center p-10">
+            <img src="{{ url_for('static', filename='images/index2.png') }}" alt="G-SHIRT Brand" class="w-full h-full object-cover min-h-[400px]">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-gray-200 h-40 w-full rounded"></div>
+                <div class="bg-gray-300 h-40 w-full rounded"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

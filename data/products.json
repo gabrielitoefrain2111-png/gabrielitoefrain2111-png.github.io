@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Artesanía 1",
+    "description": "Descripción del producto 1",
+    "price": 10.0,
+    "stock": 5,
+    "image": "product1.jpg"
+  },
+  {
+    "name": "Artesanía 2",
+    "description": "Descripción del producto 2",
+    "price": 15.0,
+    "stock": 0,
+    "image": "product2.jpg"
+  },
+  {
+    "name": "Artesanía 3",
+    "description": "Descripción del producto 3",
+    "price": 20.0,
+    "stock": 3,
+    "image": "product3.jpg"
+  }
+]

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+<div class="about-page fade-in" style="font-family: 'Roboto', sans-serif; overflow-x: hidden;">
+    
+    <section class="about-hero">
+        <div class="about-container">
+            <div class="about-row reverse"> 
+                <div class="about-text">
+                    <h1 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 3rem; margin-bottom: 20px;">Sobre la empresa</h1>
+                    <p style="font-size: 1.1rem; color: #444;">En G-SHIRT, nuestra empresa y nuestra cultura se parecen mucho a nuestro producto. Están conectadas, no ensambladas, para lograr una excelente experiencia.</p>
+                </div>
+                <div class="about-image">
+                    <img src="{{ url_for('static', filename='images/cl.avif') }}" alt="Inspired by your Job" class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-info" style="padding: 40px 0;">
+        <div class="about-container">
+            <div class="about-row">
+                <div class="about-text">
+                    <h2 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 2rem; margin-bottom: 15px;">Nuestra historia</h2>
+                    <p style="color: #555;">En 2024, nos dimos cuenta de que la manera de vestir estaba cambiando. La gente no quería simplemente ropa; quería identidad y personalización. Así nació G-SHIRT.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Historia de G-SHIRT" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about-hero">
+        <div class="about-container">
+            <div class="about-row reverse"> 
+                <div class="about-text">
+                    <h1 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 3rem; margin-bottom: 20px;">Nuestra misión</h1>
+                    <p style="font-size: 1.1rem; color: #444;">Creemos que no solo es importante vestir bien, sino sentirte identificado con lo que usas. Esto significa garantizar la calidad de cada prenda y la satisfacción de cada cliente.</p>
+                </div>
+                <div class="about-image">
+                  <img src="{{ url_for('static', filename='images/mision.jpg') }}" alt="Inspired by your Job" class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="services-black-bar" style="background-color: #000; color: #fff; padding: 100px 0; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;">
+        <div class="about-container">
+            <h2 style="text-align: center; margin-bottom: 60px; font-family: 'Oswald', sans-serif; font-size: 2.8rem; letter-spacing: 2px; color: #fff;">SERVICIOS</h2>
+            
+            <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=800&q=80" alt="Atención" style="width: 100%; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333;">
+                    <h3 style="font-family: 'Oswald', sans-serif; color: #fff; text-transform: uppercase;">Atención al cliente</h3>
+                    <p style="color: #bbb;">Contáctenos en <strong style="color: #fff;">g-shirt@gmail.com</strong> para cualquier duda.</p>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80" alt="Calidad" style="width: 100%; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333;">
+                    <h3 style="font-family: 'Oswald', sans-serif; color: #fff; text-transform: uppercase;">Calidad Premium</h3>
+                    <p style="color: #bbb;">Prendas duraderas y cómodas con los mejores materiales del mercado.</p>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Diseño" style="width: 100%; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333;">
+                    <h3 style="font-family: 'Oswald', sans-serif; color: #fff; text-transform: uppercase;">Diseño Personalizado</h3>
+                    <p style="color: #bbb;">Convierte tus ideas en camisetas exclusivas con nuestro equipo de arte.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<style>
+    /* Asegura que no haya scroll horizontal por la barra de 100vw */
+    body { overflow-x: hidden; }
+
+    .about-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .about-row { display: flex; align-items: center; gap: 50px; padding: 40px 0; }
+    .about-row.reverse { flex-direction: row-reverse; }
+    .about-text, .about-image { flex: 1; }
+    
+    @media (max-width: 768px) {
+        .about-row, .about-row.reverse { flex-direction: column; text-align: center; gap: 30px; }
+        .services-grid { grid-template-columns: 1fr !important; }
+        .about-text h1 { font-size: 2.2rem !important; }
+    }
+</style>
+{% endblock %}

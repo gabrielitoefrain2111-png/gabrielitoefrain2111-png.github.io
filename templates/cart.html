@@ -1,0 +1,13 @@
+   {% extends "base.html" %}
+   {% block content %}
+   <h1>Carrito</h1>
+   {% for item in cart_items %}
+       <p>{{ item.name }} - Cantidad: {{ item.quantity }} - Precio: ${{ item.price * item.quantity }}</p>
+   {% endfor %}
+   <p>Total: ${{ total }}</p>
+   <form action="{{ url_for('checkout') }}" method="post">
+       <label>Número de cuenta (simulado):</label><input type="text" name="account" required>
+       <button type="submit">Pagar (Simulado)</button>
+   </form>
+   {% endblock %}
+   
